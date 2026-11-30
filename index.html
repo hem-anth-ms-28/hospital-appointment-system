@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Appointment System — Book Doctors Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-cross" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Hospital Appointment System</strong>
+          <small>Online Care Scheduling</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#problem-solution">Overview</a>
+        <a href="#portals">Portals</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#database-tech">Database &amp; Tech</a>
+        <a href="#features">Features</a>
+      </nav>
+
+      <div class="nav-session">
+        <span id="navSessionBadge" class="session-pill role-guest">
+          <span class="status-dot"></span>
+          <span id="navSessionText">Not Logged In</span>
+        </span>
+        <button id="navPortalBtn" class="btn btn-primary btn-sm" type="button">
+          Open Portal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="circle circle-lg"></div>
+        <div class="circle circle-sm"></div>
+        <div class="hero-cross">
+          <svg viewBox="0 0 100 100" width="120" height="120" fill="currentColor">
+            <rect x="36" y="10" width="28" height="80" rx="6" />
+            <rect x="10" y="36" width="80" height="28" rx="6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">MICRO PROJECT SYNOPSIS &amp; LIVE WEB SYSTEM</div>
+        <h1>Hospital Appointment System</h1>
+        <p class="hero-subtitle">Book doctors online. No queues. No paperwork.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-teal btn-lg" data-launch-role="patient">
+            Book Appointment Now
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg" data-launch-role="doctor">
+            Doctor Portal
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg" data-launch-role="admin">
+            Admin Panel
+          </button>
+        </div>
+
+        <div class="hero-metrics" aria-label="Live system metrics">
+          <div class="metric-card">
+            <span class="metric-value" id="metricDoctors">0</span>
+            <span class="metric-label">Active Doctors</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metricPatients">0</span>
+            <span class="metric-label">Registered Patients</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value" id="metricBookings">0</span>
+            <span class="metric-label">Saved Appointments</span>
+          </div>
+          <div class="metric-card metric-highlight">
+            <span class="metric-value">0</span>
+            <span class="metric-label">Double Bookings Allowed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections 1 & 2: The Problem & Our Solution -->
+    <section id="problem-solution" class="section">
+      <div class="container">
+        <div class="two-col-grid">
+          <article class="synopsis-card card-problem">
+            <div class="section-badge-row">
+              <span class="num-badge badge-red">1</span>
+              <h2>The Problem</h2>
+            </div>
+            <p>
+              In many hospitals, patients stand in long queues to get an appointment, and staff
+              manage records on paper. This causes waiting time, double bookings and lost records.
+            </p>
+            <ul class="mini-highlights negative">
+              <li>Long physical queues and delayed care</li>
+              <li>Paper registers prone to damage or loss</li>
+              <li>Overlapping slots causing double bookings</li>
+            </ul>
+          </article>
+
+          <article class="synopsis-card card-solution">
+            <div class="section-badge-row">
+              <span class="num-badge badge-green">2</span>
+              <h2>Our Solution</h2>
+            </div>
+            <p>
+              A digital appointment platform where patients can book appointments with doctors,
+              doctors track daily visits, and the admin can manage doctors and schedules, all in
+              one place with data stored safely in a database.
+            </p>
+            <ul class="mini-highlights positive">
+              <li>Instant online slot booking &amp; rescheduling</li>
+              <li>Centralized doctor &amp; schedule management</li>
+              <li>Permanent relational database record storage</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Main Modules (Interactive Live Workspace) -->
+    <section id="portals" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge-row">
+            <span class="num-badge badge-teal">3</span>
+            <h2>Main Modules — Interactive System</h2>
+          </div>
+          <p class="section-desc">
+            Role-based workspaces for <strong>Patient</strong>, <strong>Doctor</strong>, and
+            <strong>Admin</strong>. Every action validates input, prevents double booking, and
+            persists directly to the live database tables below.
+          </p>
+        </div>
+
+        <!-- Role Switcher Tabs -->
+        <div class="role-tabs" role="tablist" aria-label="System Modules">
+          <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role-tab="patient">
+            <span class="role-dot dot-teal"></span>
+            <span class="role-tab-info">
+              <strong>Patient Module</strong>
+              <small>Register / Login • View Doctors • Book • Cancel</small>
+            </span>
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role-tab="doctor">
+            <span class="role-dot dot-indigo"></span>
+            <span class="role-tab-info">
+              <strong>Doctor Module</strong>
+              <small>Login • View Today's List • Mark Visit Done</small>
+            </span>
+          </button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role-tab="admin">
+            <span class="role-dot dot-amber"></span>
+            <span class="role-tab-info">
+              <strong>Admin Module</strong>
+              <small>Add/Remove Doctors • Set Time Slots • All Bookings</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Portal Workspace Container -->
+        <div class="portal-shell">
+          <!-- ==================== PATIENT PORTAL ==================== -->
+          <div id="panel-patient" class="role-panel active" role="tabpanel">
+            <!-- Step 1: Patient Login / Register -->
+            <div id="patientAuthBox" class="auth-card">
+              <div class="auth-header">
+                <div>
+                  <span class="pill pill-teal">Step 1 • Role-Based Login</span>
+                  <h3>Patient Register / Login</h3>
+                  <p>Sign in with your phone number or register as a new patient to book appointments.</p>
+                </div>
+                <div class="auth-mode-toggle">
+                  <button type="button" class="toggle-btn active" data-patient-auth-mode="login">Existing Patient</button>
+                  <button type="button" class="toggle-btn" data-patient-auth-mode="register">New Registration</button>
+                </div>
+              </div>
+
+              <form id="patientLoginForm" class="auth-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="loginPatientPhone">Phone Number (10 digits)</label>
+                    <input type="tel" id="loginPatientPhone" placeholder="e.g. 9876543210" maxlength="10" required />
+                  </div>
+                  <div class="form-group form-action-end">
+                    <button type="submit" class="btn btn-teal">Login as Patient</button>
+                  </div>
+                </div>
+                <div id="patientLoginError" class="form-error" aria-live="polite"></div>
+                <div class="demo-chips">
+                  <span>Quick Demo Login:</span>
+                  <div id="demoPatientChips" class="chip-list"></div>
+                </div>
+              </form>
+
+              <form id="patientRegisterForm" class="auth-form hidden" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="regPatientName">Full Name</label>
+                    <input type="text" id="regPatientName" placeholder="e.g. Ananya Verma" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="regPatientPhone">Phone Number (10 digits)</label>
+                    <input type="tel" id="regPatientPhone" placeholder="e.g. 9123456789" maxlength="10" required />
+                  </div>
+                  <div class="form-group form-action-end">
+                    <button type="submit" class="btn btn-teal">Register &amp; Continue</button>
+                  </div>
+                </div>
+                <div id="patientRegError" class="form-error" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <!-- Logged-in Patient Workspace -->
+            <div id="patientWorkspace" class="workspace-body hidden">
+              <div class="workspace-topbar">
+                <div class="user-greeting">
+                  <span class="avatar avatar-teal" id="patientAvatar">P</span>
+                  <div>
+                    <h3 id="patientWelcomeName">Patient</h3>
+                    <p id="patientWelcomeMeta">ID #1 • Phone: —</p>
+                  </div>
+                </div>
+                <button type="button" id="patientLogoutBtn" class="btn btn-ghost btn-sm">Switch / Logout</button>
+              </div>
+
+              <!-- Live 5-Step Booking Progress -->
+              <div class="booking-stepper" aria-label="Booking progress">
+                <div class="step-item completed" data-step="1">
+                  <span class="step-num">1</span>
+                  <span class="step-label">Login</span>
+                </div>
+                <div class="step-item active" data-step="2">
+                  <span class="step-num">2</span>
+                  <span class="step-label">Choose Doctor</span>
+                </div>
+                <div class="step-item" data-step="3">
+                  <span class="step-num">3</span>
+                  <span class="step-label">Pick Date &amp; Slot</span>
+                </div>
+                <div class="step-item" data-step="4">
+                  <span class="step-num">4</span>
+                  <span class="step-label">Confirm</span>
+                </div>
+                <div class="step-item" data-step="5">
+                  <span class="step-num">5</span>
+                  <span class="step-label">Saved in DB</span>
+                </div>
+              </div>
+
+              <div class="patient-grid">
+                <!-- Left: View Doctors & Pick Date/Slot -->
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h4>1. View Doctors &amp; Pick Date / Slot</h4>
+                    <div class="filter-inline">
+                      <input type="search" id="doctorSearchInput" placeholder="Search doctor..." aria-label="Search doctor" />
+                      <select id="specFilterSelect" aria-label="Filter by specialization">
+                        <option value="all">All Specializations</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div id="doctorCardsGrid" class="doctor-cards-grid"></div>
+
+                  <!-- Date & Slot Picker -->
+                  <div id="slotPickerSection" class="slot-picker hidden">
+                    <div class="slot-picker-header">
+                      <div>
+                        <span class="pill pill-indigo" id="selectedDoctorBadge">Selected Doctor</span>
+                        <h4>Choose Date &amp; Time Slot</h4>
+                      </div>
+                      <div class="form-group inline-date">
+                        <label for="bookingDateInput">Appointment Date</label>
+                        <input type="date" id="bookingDateInput" />
+                      </div>
+                    </div>
+
+                    <div class="slot-legend">
+                      <span><i class="legend-box avail"></i> Available</span>
+                      <span><i class="legend-box selected"></i> Selected</span>
+                      <span><i class="legend-box booked"></i> Booked (Blocked)</span>
+                    </div>
+
+                    <div id="timeSlotsGrid" class="time-slots-grid"></div>
+
+                    <!-- Step 4: Confirm Card -->
+                    <div id="bookingConfirmBox" class="confirm-box hidden">
+                      <div class="confirm-summary">
+                        <h5>Step 4: Confirm Appointment</h5>
+                        <p id="confirmSummaryText"></p>
+                      </div>
+                      <div class="confirm-actions">
+                        <button type="button" id="cancelSelectionBtn" class="btn btn-ghost btn-sm">Change</button>
+                        <button type="button" id="confirmBookingBtn" class="btn btn-emerald">
+                          Confirm &amp; Save to DB
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Patient's Appointments (Cancel / Reschedule) -->
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h4>2. My Appointments</h4>
+                    <span class="pill pill-teal" id="myAppointmentsCount">0 bookings</span>
+                  </div>
+                  <div id="myAppointmentsList" class="appointments-stack"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== DOCTOR PORTAL ==================== -->
+          <div id="panel-doctor" class="role-panel" role="tabpanel">
+            <div id="doctorAuthBox" class="auth-card">
+              <div class="auth-header">
+                <div>
+                  <span class="pill pill-indigo">Doctor Module • Role-Based Login</span>
+                  <h3>Doctor Login</h3>
+                  <p>Select your doctor profile and enter your Doctor ID (or click a quick demo chip) to view today's patient queue.</p>
+                </div>
+              </div>
+              <form id="doctorLoginForm" class="auth-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="loginDoctorSelect">Select Doctor</label>
+                    <select id="loginDoctorSelect" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="loginDoctorPin">Doctor Access Code (e.g. DOC1 or Doctor ID)</label>
+                    <input type="text" id="loginDoctorPin" placeholder="Enter DOC1, DOC2... or ID" required />
+                  </div>
+                  <div class="form-group form-action-end">
+                    <button type="submit" class="btn btn-indigo">Login to Doctor Desk</button>
+                  </div>
+                </div>
+                <div id="doctorLoginError" class="form-error" aria-live="polite"></div>
+                <div class="demo-chips">
+                  <span>Quick Doctor Login:</span>
+                  <div id="demoDoctorChips" class="chip-list"></div>
+                </div>
+              </form>
+            </div>
+
+            <div id="doctorWorkspace" class="workspace-body hidden">
+              <div class="workspace-topbar">
+                <div class="user-greeting">
+                  <span class="avatar avatar-indigo" id="doctorAvatar">D</span>
+                  <div>
+                    <h3 id="doctorWelcomeName">Doctor</h3>
+                    <p id="doctorWelcomeMeta">Specialization • ID</p>
+                  </div>
+                </div>
+                <div class="topbar-controls">
+                  <div class="view-toggle">
+                    <button type="button" class="toggle-btn active" data-doc-filter="today">Today's List</button>
+                    <button type="button" class="toggle-btn" data-doc-filter="all">All Upcoming</button>
+                  </div>
+                  <button type="button" id="doctorLogoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+                </div>
+              </div>
+
+              <div class="doctor-stats-row">
+                <div class="mini-stat">
+                  <strong id="docStatToday">0</strong>
+                  <span>Today's Visits</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="docStatPending">0</strong>
+                  <span>Waiting / Confirmed</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="docStatDone">0</strong>
+                  <span>Completed</span>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-card-header">
+                  <h4 id="doctorListTitle">Today's Patient List</h4>
+                  <span class="pill pill-indigo" id="doctorDateBadge"></span>
+                </div>
+                <div id="doctorQueueTableWrap" class="table-responsive"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== ADMIN PORTAL ==================== -->
+          <div id="panel-admin" class="role-panel" role="tabpanel">
+            <div id="adminAuthBox" class="auth-card">
+              <div class="auth-header">
+                <div>
+                  <span class="pill pill-amber">Admin Module • Role-Based Login</span>
+                  <h3>Hospital Admin Login</h3>
+                  <p>Manage doctors, configure time slots, and inspect all hospital bookings.</p>
+                </div>
+              </div>
+              <form id="adminLoginForm" class="auth-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="adminUsername">Admin Username</label>
+                    <input type="text" id="adminUsername" value="admin" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="adminPassword">Access Key</label>
+                    <input type="password" id="adminPassword" value="admin123" required />
+                  </div>
+                  <div class="form-group form-action-end">
+                    <button type="submit" class="btn btn-amber">Login as Admin</button>
+                  </div>
+                </div>
+                <p class="hint-text">Default demo credentials pre-filled: <code>admin</code> / <code>admin123</code></p>
+                <div id="adminLoginError" class="form-error" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <div id="adminWorkspace" class="workspace-body hidden">
+              <div class="workspace-topbar">
+                <div class="user-greeting">
+                  <span class="avatar avatar-amber">A</span>
+                  <div>
+                    <h3>Hospital Administrator</h3>
+                    <p>Full Doctor, Time Slot &amp; Booking Control</p>
+                  </div>
+                </div>
+                <div class="topbar-controls">
+                  <button type="button" id="resetDemoDataBtn" class="btn btn-ghost btn-sm">Reset Demo DB</button>
+                  <button type="button" id="adminLogoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+                </div>
+              </div>
+
+              <div class="admin-grid">
+                <!-- Add / Remove Doctors -->
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h4>Manage Doctors (Add / Remove)</h4>
+                  </div>
+                  <form id="addDoctorForm" class="stacked-form" novalidate>
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="newDoctorName">Doctor Name</label>
+                        <input type="text" id="newDoctorName" placeholder="e.g. Dr. Meera Nair" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="newDoctorSpec">Specialization</label>
+                        <input type="text" id="newDoctorSpec" placeholder="e.g. Pediatrics" required />
+                      </div>
+                    </div>
+                    <div id="addDoctorError" class="form-error" aria-live="polite"></div>
+                    <button type="submit" class="btn btn-amber btn-sm">Add Doctor</button>
+                  </form>
+                  <div id="adminDoctorsList" class="admin-list"></div>
+                </div>
+
+                <!-- Set Time Slots -->
+                <div class="panel-card">
+                  <div class="panel-card-header">
+                    <h4>Set Time Slots</h4>
+                    <span class="pill pill-amber">Schedule Controls</span>
+                  </div>
+                  <form id="addSlotForm" class="stacked-form" novalidate>
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="slotDoctorSelect">Target Doctor</label>
+                        <select id="slotDoctorSelect"></select>
+                      </div>
+                      <div class="form-group">
+                        <label for="newSlotTime">New Slot (e.g. 05:30 PM)</label>
+                        <input type="text" id="newSlotTime" placeholder="05:30 PM" required />
+                      </div>
+                    </div>
+                    <div id="addSlotError" class="form-error" aria-live="polite"></div>
+                    <button type="submit" class="btn btn-amber btn-sm">Add Time Slot</button>
+                  </form>
+                  <div id="adminSlotsList" class="admin-slots-wrap"></div>
+                </div>
+              </div>
+
+              <!-- View All Bookings -->
+              <div class="panel-card mt-md">
+                <div class="panel-card-header">
+                  <h4>All Hospital Bookings</h4>
+                  <div class="filter-inline">
+                    <select id="adminBookingStatusFilter" aria-label="Filter bookings by status">
+                      <option value="all">All Statuses</option>
+                      <option value="Confirmed">Confirmed</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <input type="search" id="adminBookingSearch" placeholder="Search patient or doctor..." aria-label="Search bookings" />
+                  </div>
+                </div>
+                <div id="adminBookingsTableWrap" class="table-responsive"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge-row">
+            <span class="num-badge badge-teal">4</span>
+            <h2>How It Works</h2>
+          </div>
+          <p class="section-desc">Five clear steps from sign-in to permanent database storage.</p>
+        </div>
+
+        <div class="flow-pipeline">
+          <div class="flow-step flow-teal">
+            <span class="flow-kicker">STEP 1</span>
+            <strong>Login</strong>
+            <small>Role-based access</small>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▶</div>
+          <div class="flow-step flow-indigo">
+            <span class="flow-kicker">STEP 2</span>
+            <strong>Choose Doctor</strong>
+            <small>By specialization</small>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▶</div>
+          <div class="flow-step flow-amber">
+            <span class="flow-kicker">STEP 3</span>
+            <strong>Pick Date &amp; Slot</strong>
+            <small>Live slot check</small>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▶</div>
+          <div class="flow-step flow-emerald">
+            <span class="flow-kicker">STEP 4</span>
+            <strong>Confirm</strong>
+            <small>Validated summary</small>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▶</div>
+          <div class="flow-step flow-navy">
+            <span class="flow-kicker">STEP 5</span>
+            <strong>Saved in DB</strong>
+            <small>Permanent record</small>
+          </div>
+        </div>
+
+        <div class="alert-banner">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <p>The system blocks a slot once it is booked, so double booking is not possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections 5 & 6: Technologies Used & Live Database Tables -->
+    <section id="database-tech" class="section section-alt">
+      <div class="container">
+        <div class="tech-db-grid">
+          <!-- Section 5: Technologies Used -->
+          <div>
+            <div class="section-badge-row mb-sm">
+              <span class="num-badge badge-teal">5</span>
+              <h2>Technologies Used</h2>
+            </div>
+            <p class="section-desc mb-md">
+              Core micro project specification alongside the interactive Web Edition implementation.
+            </p>
+            <div class="tech-table-card">
+              <table class="tech-table">
+                <tbody>
+                  <tr>
+                    <th>Language</th>
+                    <td>Java (OOP concepts) / Modern ES6 JavaScript</td>
+                  </tr>
+                  <tr>
+                    <th>Interface</th>
+                    <td>Java Swing (GUI) / Responsive HTML5 &amp; CSS3 Web UI</td>
+                  </tr>
+                  <tr>
+                    <th>Database</th>
+                    <td>MySQL / Persistent Relational Browser Store</td>
+                  </tr>
+                  <tr>
+                    <th>Connection</th>
+                    <td>JDBC / Reactive State-to-Storage Data Layer</td>
+                  </tr>
+                  <tr>
+                    <th>Tools</th>
+                    <td>NetBeans / Eclipse, Git</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section 6: Database Tables (Schema + Live Inspector) -->
+          <div>
+            <div class="section-badge-row mb-sm">
+              <span class="num-badge badge-indigo">6</span>
+              <h2>Database Tables (Live Inspector)</h2>
+            </div>
+            <p class="section-desc mb-md">
+              Exact relational schema from the synopsis — click any table to inspect live records updated by your actions.
+            </p>
+
+            <div class="schema-cards">
+              <button type="button" class="schema-card active" data-db-view="patient">
+                <strong>Patient</strong>
+                <code>id, name, phone</code>
+                <span class="row-count" id="dbCountPatient">0 rows</span>
+              </button>
+              <button type="button" class="schema-card" data-db-view="doctor">
+                <strong>Doctor</strong>
+                <code>id, name, specialization</code>
+                <span class="row-count" id="dbCountDoctor">0 rows</span>
+              </button>
+              <button type="button" class="schema-card" data-db-view="appointment">
+                <strong>Appointment</strong>
+                <code>id, patient_id, doctor_id, date, time, status</code>
+                <span class="row-count" id="dbCountAppointment">0 rows</span>
+              </button>
+            </div>
+
+            <div id="liveDbTableContainer" class="live-db-box table-responsive"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Key Features & Outcome -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge-row">
+            <span class="num-badge badge-teal">7</span>
+            <h2>Key Features &amp; Outcome</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-pill"><span class="check-circle">✓</span> Easy online booking</div>
+          <div class="feature-pill"><span class="check-circle">✓</span> No double booking</div>
+          <div class="feature-pill"><span class="check-circle">✓</span> Cancel / reschedule</div>
+          <div class="feature-pill"><span class="check-circle">✓</span> Role-based login</div>
+          <div class="feature-pill"><span class="check-circle">✓</span> Input validation</div>
+          <div class="feature-pill"><span class="check-circle">✓</span> Permanent record storage</div>
+        </div>
+
+        <div class="result-banner">
+          <div class="result-label">Result</div>
+          <p class="result-text">
+            A simple, reliable system that saves time for patients and reduces workload for hospital staff.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reschedule Modal -->
+  <div id="rescheduleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="rescheduleModalTitle">Reschedule Appointment</h3>
+        <button type="button" class="modal-close" data-close-modal="true" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="rescheduleMeta" class="modal-meta"></p>
+        <div class="form-group">
+          <label for="rescheduleDateInput">New Date</label>
+          <input type="date" id="rescheduleDateInput" />
+        </div>
+        <div class="form-group mt-sm">
+          <label>Select Available Time Slot</label>
+          <div id="rescheduleSlotsGrid" class="time-slots-grid"></div>
+        </div>
+        <div id="rescheduleError" class="form-error" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="true">Cancel</button>
+        <button type="button" id="confirmRescheduleBtn" class="btn btn-teal">Save Rescheduled Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-field">
+        <label for="teamMembersInput">Team Members:</label>
+        <input type="text" id="teamMembersInput" placeholder="Enter team member names..." />
+      </div>
+      <div class="footer-field">
+        <label for="guideNameInput">Guide:</label>
+        <input type="text" id="guideNameInput" placeholder="Enter project guide name..." />
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
